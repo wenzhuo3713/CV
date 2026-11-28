@@ -1,0 +1,196 @@
+/* ============================================================
+   FLIM SKIN — optional visual layer
+   在 melius.css 之后加载，覆盖为 flim 的视觉语言：
+   白底 / 墨黑 / 黄橙高亮 / 超大标题 / 等宽标签 / 影像墙。
+   删掉 index.html 里这一行的引用即回到 melius 皮肤。
+   ============================================================ */
+
+:root {
+  --e-light: #ffffff;
+  --e-dark: #141414;
+  --e-g1: #ffffff;
+  --e-g2: #f5f5f5;
+  --e-g3: #e9e9e9;
+  --e-g4: #a7a7a7;
+  --e-g5: #737373;
+  --e-g6: #2d2d2d;
+  --e-g7: #141414;
+  --e-grey-light: #d9d9d9;
+  --e-accent: #ff8400;
+  --e-accent-bright: #fecc33;
+  --seal: #fecc33;
+  --thread-ink: 20,20,20;
+  --thread-accent: 255,132,0;
+  --frame-topbar-h: 56px;
+  --radius-card: 6px;
+  --display-xl: clamp(54px, 7vw, 112px);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+::selection { background: #fecc33; color: #141414; }
+html, body { background: var(--e-light); color: var(--e-dark); }
+
+/* ---------- header & nav: flat, bright, mono labels ---------- */
+.header { background: var(--e-light); border-bottom-color: var(--e-grey-light); }
+.brand-mark { background: #fecc33; color: #141414; border-radius: 6px; font-family: var(--mono); }
+.name { color: var(--e-dark); font-weight: 700; }
+.brand-en { color: var(--e-g5); font-family: var(--mono); }
+.nav { background: var(--e-light); border-bottom-color: var(--e-grey-light); }
+.nav-btn { border-radius: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; }
+.nav-btn:hover { background: var(--e-g2); color: var(--e-dark); }
+.nav-btn.active { background: #fecc33; color: #141414; }
+.nav-btn:last-child { border-color: var(--e-dark); border-radius: 999px; }
+.nav-btn:last-child:hover { background: var(--e-dark); color: #fff; }
+
+/* ---------- type: oversized, tight leading, yellow highlight ---------- */
+.eyebrow, .specimen { font-family: var(--mono); letter-spacing: .16em; color: var(--e-g5); }
+.hero-panel .eyebrow { color: #141414; }
+.hero-panel .eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 8px; height: 8px;
+  margin-right: 9px;
+  background: #fecc33;
+}
+.hero-title {
+  color: var(--e-dark);
+  font-weight: 500;
+  line-height: .86;
+  letter-spacing: -.02em;
+  font-size: var(--display-xl);
+}
+.hero-title em { color: var(--e-dark); background: linear-gradient(transparent 62%, #fecc33 62%); }
+.lead { color: var(--e-g6); font-size: 15px; line-height: 1.8; max-width: 540px; }
+.section-heading h2, .mini-heading h2, .about-grid h2, .contact-grid h2 {
+  font-weight: 500;
+  line-height: .92;
+  letter-spacing: -.02em;
+  color: var(--e-dark);
+}
+.section-note { color: var(--e-g5); font-family: var(--mono); font-size: 11px; }
+
+/* flim-style jumbo wordmark behind hero */
+.hero-panel .panel-inner { position: relative; }
+.hero-jumbo {
+  display: block;
+  position: absolute;
+  left: -2%;
+  bottom: 6%;
+  z-index: 0;
+  color: #f3f3f3;
+  font: 700 clamp(90px, 17vw, 260px)/.8 var(--font-display);
+  letter-spacing: -.05em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-jumbo em { color: #ffe9a8; font-style: normal; }
+.hero-grid { position: relative; z-index: 1; }
+
+/* ---------- actions ---------- */
+.action { border-color: var(--e-dark); border-radius: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; }
+.action-primary { background: #fecc33; border-color: #fecc33; color: #141414; }
+.action-primary:hover { background: var(--e-accent); border-color: var(--e-accent); color: #fff; }
+.action-secondary { color: var(--e-dark); }
+.action-secondary:hover { background: var(--e-dark); color: #fff; }
+
+/* ---------- thread field & notes ---------- */
+.thread-meta, .thread-hint { color: var(--e-g5); font-family: var(--mono); }
+.thread-meta span { color: #141414; }
+.thread-node-dot { background: var(--e-dark); box-shadow: 0 0 0 4px #fff; }
+.thread-node:hover .thread-node-dot,
+.thread-node:focus-visible .thread-node-dot { background: #fecc33; }
+.thread-node-label { background: #141414; color: #fff; font-family: var(--mono); }
+.thread-node-label i { color: #fecc33; }
+.thread-readout { border-top-color: var(--e-dark); }
+.thread-readout-index { color: var(--e-accent); font-family: var(--mono); }
+.thread-readout-title { color: var(--e-dark); }
+.thread-readout-sub { color: var(--e-g5); font-family: var(--mono); }
+.field-note { background: #fff; border-color: var(--e-dark); box-shadow: 4px 4px 0 #141414; border-radius: 0; }
+.field-note::before { background: #fecc33; }
+.field-note-label { color: var(--e-accent); font-family: var(--mono); }
+.field-note-value { color: var(--e-dark); }
+
+/* flim has no ticker: hide melius one */
+.hero-ticker { display: none; }
+
+/* ---------- panels ---------- */
+.panel { background: #fff; }
+.wide-panel { background: var(--e-g2); }
+.section-heading { border-bottom-color: var(--e-dark); }
+.panel-inner { max-width: 1120px; }
+
+/* ---------- works: image-wall grid ---------- */
+.filter-row { border-bottom-color: var(--e-grey-light); }
+.filter-btn { font-family: var(--mono); font-size: 11px; color: var(--e-g5); }
+.filter-btn.active { color: #141414; border-color: #fecc33; }
+.filter-btn.active sup { color: #141414; background: #fecc33; padding: 1px 4px; }
+.proj-grid { gap: 26px 14px; }
+.proj-card { border-top-color: var(--e-dark); }
+.project-image { border-radius: 0; background-color: var(--e-g3); }
+.proj-card:hover .project-image { filter: contrast(1.08) saturate(1.05); }
+.project-index, .project-open, .project-view { font-family: var(--mono); }
+.project-index { color: #141414; background: #fecc33; padding: 4px 6px; }
+.project-medium { background: #141414; color: #fecc33; border-radius: 0; font-family: var(--mono); }
+.project-view { background: #141414; padding: 7px 10px; }
+.project-card-body h3 { font-size: 17px; font-weight: 500; line-height: 1.2; }
+.project-meta { color: var(--e-g5); font-family: var(--mono); font-size: 10px; }
+
+/* ---------- resume / skills / about ---------- */
+.subpanel + .subpanel { border-top-color: var(--e-grey-light); }
+.profile-card { background: #fff; border-color: var(--e-dark); border-radius: 0; }
+.profile-orb { background: #fecc33; color: #141414; border-radius: 0; }
+.profile-card h3 { color: var(--e-dark); }
+.profile-role, .profile-skills { color: var(--e-g5); }
+.profile-contact a { color: var(--e-g6); font-family: var(--mono); }
+.resume-download { border-color: #141414; color: #141414; border-radius: 0; font-family: var(--mono); }
+.resume-download:hover { background: #141414; color: #fff; }
+.resume-timeline .timeline-line, .timeline-line { border-color: var(--e-grey-light); }
+.resume-bead { background: #fecc33; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #141414; }
+.job::before { background: #fecc33; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #141414; }
+.resume-entry h3, .job h3, .resume-grid h3, .about-grid h3 { color: var(--e-dark); font-weight: 500; }
+.resume-detail, .job ul, .job li, .muted { color: var(--e-g6); }
+.resume-transition { border-top-color: var(--e-grey-light); }
+.seal { border-color: #fecc33; color: #141414; background: #fecc33; }
+.awards-list li { color: var(--e-g6); }
+
+.milestone-panel, .contact-panel { background: var(--e-dark); color: #fff; }
+.milestone-panel .eyebrow, .contact-panel .eyebrow { color: #fecc33; }
+.milestone-panel h2, .contact-grid h2 { color: #fff; }
+.milestone-row { color: var(--e-g4); }
+.milestone-row span { color: #fecc33; font-family: var(--mono); }
+.milestone-row strong { color: #fff; }
+.contact-list a { border-bottom-color: #343434; }
+.contact-list a:hover strong { color: #fecc33; }
+.text-link { color: #fecc33; }
+.about-quote { border-left-color: #fecc33; color: var(--e-dark); }
+
+.skills-grid { background: var(--e-dark); }
+.skill-card { background: #fff; border-radius: 0; }
+.skill-no { color: #141414; background: #fecc33; padding: 2px 6px; font-family: var(--mono); }
+.skill-card strong { color: var(--e-dark); }
+.skill-card span:last-child { color: var(--e-g5); }
+.skill-card:hover { background: #fecc33; }
+.skill-card:hover span:last-child { color: var(--e-dark); }
+
+.footer { border-top-color: var(--e-grey-light); color: var(--e-g5); font-family: var(--mono); }
+.scroll-progress { background: #fecc33; }
+
+/* ---------- modal ---------- */
+.modal { background: rgba(20,20,20,.86); }
+.modal-panel { background: #fff; border-color: var(--e-dark); border-radius: 0; }
+.modal-content h3 { color: var(--e-dark); font-weight: 500; line-height: .95; }
+.modal-subtitle { color: #141414; background: linear-gradient(transparent 60%, #fecc33 60%); display: inline; }
+.modal-content p { color: var(--e-g6); }
+.modal-meta { border-top-color: var(--e-grey-light); color: var(--e-g5); font-family: var(--mono); }
+.modal-medium { background: #fecc33; color: #141414; border-radius: 0; font-family: var(--mono); }
+.modal-visual { background-color: var(--e-g3); border-radius: 0; }
+
+@media (max-width: 760px) {
+  .hero-jumbo { font-size: clamp(64px, 20vw, 130px); bottom: 2%; }
+  .project-medium, .project-view { font-size: 9px; }
+  .filter-btn { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ticker-track { animation: none; }
+}

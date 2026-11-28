@@ -13,7 +13,7 @@
   <div class="viewport">
     <header class="header">
       <a class="brand" href="./index.html" aria-label="返回简历首页">
-        <img class="avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=320&q=85" alt="王文卓照片">
+        <img class="avatar" data-media-key="avatar" data-fallback-title="王文卓" data-fallback-color="#e8d9ce" alt="王文卓照片">
         <span class="meta">
           <strong class="name">王文卓</strong>
           <span class="role">产品设计师 / 珠宝品牌创业者</span>
@@ -48,5 +48,13 @@
 
     <footer class="footer"><small>产品设计 · 东方美学 · 非遗工艺</small></footer>
   </div>
+  <script type="module">
+    import { media } from './data/media.js';
+    import { attachImageFallbacks } from './js/core.js';
+
+    const avatar = document.querySelector('[data-media-key="avatar"]');
+    avatar.src = media.avatar;
+    attachImageFallbacks(document);
+  </script>
 </body>
 </html>

@@ -1,71 +1,90 @@
-# Interactive Minimal Luxury Resume
+# 简历网站 · 模块化框架
 
-此项目在仓库根目录下包含一个单页交互式个人简历示例，风格为极简轻奢（低饱和莫兰迪深空蓝配色，米白背景，哑光藏青点缀），支持鼠标悬浮、点击展开详情、平滑滚动与模块淡入动画，适配桌面全屏展示。
+此目录是实际部署到 GitHub Pages 的站点。原始 `styles.css` 保留作底层，全部新视觉集中在 `css/theme.css`（后加载、整层覆盖），想整体换风格只改这一层。
 
-文件说明：
+## 目录
 
-- index.html — 主页面
-- styles.css — 样式表（CSS 变量，响应式）
-- resume-data.js — 简历内容数据，后期更新个人信息时优先修改此文件
-- resume-data.template.js — 可复制的简历数据模板
-- script.js — 数据驱动渲染与交互逻辑（平滑滚动、弹窗、可见性淡入）
-- app.html — 独立 App 展示子页面
+```
+index.html          页面外壳，只引入 js/main.js
+styles.css          原有视觉样式，未改动
+css/hero-chain.css  旧版珠链样式，已不再引用，保留备份
+css/theme.css       纸白视觉层：配色、字体、首屏线场、卡片、时间线、动效
+css/melius.css      melius 风格皮肤层：近黑底 + 橙色 + 圆角卡 + 顶部导航 + 跑马灯
+css/flim.css        flim 风格皮肤层：白底 + 黄橙高亮 + 超大标题 + 等宽标签 + 影像墙；删掉这层回到 melius
+data/               内容层：只改这里就能换内容
+  profile.js        姓名、身份、简介、联系方式、页脚
+  navigation.js     导航项；新增一项就多一个翻页入口
+  hero.js           首屏文案
+  resume.js         工作、教育、校园经历
+  projects.js       作品卡片
+  skills.js         技能
+  awards.js         奖项与里程碑
+  about.js          关于与联系文案
+  copy.js           各板块标题/按钮文案
+  media.js          全站唯一媒体清单：头像、项目图、简历 PDF
+  index.js          汇总导出，新增数据文件时要在这里登记
+js/
+  main.js           入口：组装板块 + 绑定事件
+  core.js           公共小工具
+  sections/         每个板块一个渲染函数，互不影响
+  controllers/      导航、筛选、弹窗、动效、首屏线场互动（threadField.js）
+server.js           本地预览服务
+3d.html app.html    独立页面
+```
 
-模块化维护：
-- 修改姓名、联系方式、经历、项目、奖项等内容：编辑 `resume-data.js`
-- 修改页面结构或渲染方式：编辑 `script.js`
-- 修改视觉样式和响应式布局：编辑 `styles.css`
-- 修改 App 子页面内容：编辑 `app.html`
+## 改内容的规则
 
-简历数据结构：
+- 换个人信息：改 `data/profile.js`。
+- 加/删作品：改 `data/projects.js` 的 `items` 数组，`id` 必须唯一，`category` 决定筛选标签。
+- 改某段标题/按钮文字：改 `data/copy.js` 或对应板块的数据文件。
+- 改某个板块的 HTML 结构：只改 `js/sections/` 下同名文件，不影响其他板块。
+- 改交互逻辑：只改 `js/controllers/` 下对应文件。
+- 首屏线场：细线构成的动态编织场，五个节点代表“我的几个面向”，不指向项目。文案、面向、节点位置（x/y，取值 0–1）、按钮和底部路径都在 `data/hero.js`；节点 HTML 在 `js/sections/hero.js`；线场绘制与指针扰动在 `js/controllers/threadField.js`；视觉在 `css/theme.css` 的 `.thread-*` 段。增删节点只需改 `facets` 数组，不需要改控制器。
+- 首屏只讲人：主按钮是“关于我”，作品只作为底部三个路径入口的最后一个出现。项目内容在 `data/projects.js`，往下滚动才看到。
+- 翻页模式：整页不滚动，点导航切换面板，每个面板内部滚动。导航项在 `data/navigation.js`，`id` 必须对应一个 panel 的 id。目前 5 页：首页 / 经历 / 作品 / 关于 / 联系；教育、奖项、技能作为子块并进了「经历」页（在 `js/main.js` 用 `asSubpanel` 合并）。首页只介绍人，不含项目索引。
+- 首页信息卡：`data/hero.js` 的 `annotations`（NOW / BASE / FOCUS），跟指针做视差，位置由 x/y（0–1）控制；线场交互仍在 `threadField.js`。线场颜色读 CSS 变量 `--thread-ink` / `--thread-accent`，所以换皮肤时线也会跟着变色。
+- 换整体风格：保留结构不动，只切换 `index.html` 里 `css/` 这一组的引用，从后往前删：
+  - 当前 flim：白底 + `#fecc33` 黄高亮 + 超大标题，隐藏跑马灯、打开首屏巨型字
+  - 删掉 `css/flim.css` → melius：近黑底 + 橙 + 顶部导航 + 跑马灯
+  - 再删掉 `css/melius.css` → 纸白：暖米白 + 朱红 + 左侧栏
+  - 巨型字和跑马灯都由 `data/hero.js` 的 caption / eyebrow / facets 自动生成，不需要手改 HTML。
+- 作品页：`data/projects.js` 的 `medium` 是卡片上的英文类型标签，新增项目建议补上；分类 tab 由 `category` 自动生成并带数量。卡片点开后弹窗会显示图片与类型。视觉在 `css/theme.css` 的 `.filter-row / .proj-grid / .project-* / .modal-*` 段。
+- 新增数据文件：在 `data/index.js` 里 import 并挂到 `data` 对象上。
 
-| 模块 | 主要字段 | 更新方式 |
-| --- | --- | --- |
-| `profile` | `name`、`role`、`avatar`、`intro`、`contact` | 修改个人基本信息和简介 |
-| `navigation` | `id`、`label`、`href` | 调整模块顺序或增加外部页面 |
-| `skills` | `title`、`detail` | 在数组中增加技能卡片 |
-| `work.jobs` | `title`、`period`、`highlights`、`results` | 在数组中增加工作经历 |
-| `projects.items` | `id`、`title`、`role`、`period`、`description` | 在数组中增加项目，`id` 必须唯一 |
-| `education` | `school`、`period`、`gpa`、`courses` | 修改教育信息 |
-| `awards.items` | 字符串数组 | 在数组中增加荣誉 |
-| `campus` | `subtitle`、`role`、`detail` | 修改校园经历和自我评价 |
-
-动态更新模板：
-
-1. 更新已有内容：直接编辑 `resume-data.js` 对应字段。
-2. 增加同类型内容：复制同一数组中的对象，修改字段后放入 `skills`、`work.jobs` 或 `projects.items`。
-3. 增加全新模块：在 `script.js` 中新增 `renderXxx()`，在 `renderContent()` 中加入它，并在 `resume-data.js` 增加对应数据对象。
-4. 增加独立页面：新建 HTML 文件，在 `navigation` 中使用 `{ label, href }` 添加入口。
-
-示例：新增一个项目只需要在 `projects.items` 中添加：
+新增一个项目，在 `data/media.js` 的 `projects` 清单新增图片 key，再在 `data/projects.js` 的 `items` 里追加并引用它：
 
 ```js
 {
-   id: 'proj-new-1',
-   title: '新的项目名称',
-   role: '项目角色',
-   period: '2025.01 — 2025.03',
-   description: '项目背景、负责内容、设计方法和最终成果。'
+  id: 'proj-new-6',
+  title: '新项目',
+  role: '项目角色',
+  category: '品牌 / 商业',
+  period: '2025.01 — 2025.03',
+  color: '#8fcbbe',
+  image: media.projects.p06,
+  subtitle: '一句话钩子',
+  description: '背景、方法、你的职责和结果。'
 }
 ```
 
-字段模板详见 `resume-data.template.js`。
+## 如何更换插图
 
-快速预览：
-1. 将仓库克隆到本地
-2. 在项目目录运行 Node 本地预览服务：
+1. 将头像放入 `assets/images/avatar.webp`；五张作品封面依次放入 `assets/images/projects/01-cover.webp` 至 `05-cover.webp`。简历 PDF 放入 `assets/resume/王文卓-简历.pdf`。
+2. 打开 `data/media.js`，在 `avatar`、`projects.p01`—`projects.p05` 或 `resumePdf` 对应位置更新路径。项目图命名使用两位序号加 `-cover.webp`，例如 `03-cover.webp`；新增项目时先在 `projects` 清单新增语义 key，再在 `data/projects.js` 中引用该 key。
+3. 保留相同文件名时，只需替换目录里的文件，不用改数据代码。图片加载失败会显示带标题的纯色占位块。
 
-   node server.js
+仓库中的图片和 PDF 均为可替换的占位文件，不包含真实作品图或简历内容。
 
-3. 浏览器打开 http://localhost:8000
+## 本地预览
 
-设计哲学与注意事项：
-- 视觉主打低饱和、护眼的配色，避免高饱和或廉价渐变。
-- 动效尽量轻量、使用 CSS 过渡与 IntersectionObserver 实现，保持流畅无卡顿。
-- 已考虑无障碍与降低动画偏好（prefers-reduced-motion）。
+在 `CV/` 目录执行：
 
-如果你希望我：
-- 将该页面按你的真实个人信息定制；
-- 增加打印友好（PDF 导出）样式；
-- 或将简历部署到 GitHub Pages（我可以帮你创建 gh-pages 分支并配置），
-请告诉我下一步。
+```
+python3 -m http.server 8000
+```
+
+浏览器打开 http://localhost:8000 。ES Module 需要通过 HTTP 访问，不能直接双击 `index.html` 用 `file://` 打开。原来的 `node server.js` 也可以继续用。
+
+## 已知待办（内容层，非框架问题）
+
+- `data/resume.js` 里工作任期写的是“至今”，与 PDF 的 `2026.08` 不一致。
