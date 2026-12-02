@@ -15,7 +15,7 @@ export function renderProjects({ projects, copy, categories }) {
             label: project.title,
             color: project.color,
             className: 'project-page-echo-photo',
-            style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover'
+            style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain'
           })}
         </div>`
       : '';
@@ -38,7 +38,7 @@ export function renderProjects({ projects, copy, categories }) {
             label: project.title,
             color: project.color,
             className: 'project-photo',
-            style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover'
+            style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain'
           })}
           <span class="project-medium">${project.medium || project.category}</span>
           <span class="project-open">↗</span>
