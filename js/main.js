@@ -11,7 +11,7 @@ import { renderResume } from './sections/resume.js';
 import { renderEducation } from './sections/education.js';
 import { renderAwards } from './sections/awards.js';
 import { renderSkills } from './sections/skills.js';
-import { renderProjects } from './sections/projects.js';
+import { renderProjects } from './sections/projects.js?v=0b3f323';
 import { renderAbout } from './sections/about.js';
 import { renderContact } from './sections/contact.js';
 
