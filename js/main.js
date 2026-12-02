@@ -1,9 +1,10 @@
 import { data } from '../data/index.js';
 import { attachImageFallbacks } from './core.js';
-import { renderNavigation, handleNavClick } from './controllers/navigation.js';
+import { renderNavigation, handleNavClick, handleNavKeydown } from './controllers/navigation.js';
 import { handleFilterClick } from './controllers/filters.js';
 import { initModal, handleDetailClick, handleModalClick, handleKeydown } from './controllers/modal.js';
 import { initMotion, initScrollProgress } from './controllers/motion.js';
+import { initHeroReveal } from './controllers/heroReveal.js';
 import { initThreadField } from './controllers/threadField.js';
 import { renderHero } from './sections/hero.js';
 import { renderResume } from './sections/resume.js';
@@ -20,7 +21,7 @@ const setText = (key, value) => {
 
 setText('name', data.profile.name);
 setText('footer', data.profile.footer);
-renderNavigation(data.navigation, document.querySelector('[data-navigation]'));
+renderNavigation(data.navigation, document.querySelector('[data-navigation]'), data.profile.footer, data.hero.categories);
 
 /** 把独立 section 降级为 work 页内的子块，避免翻页后无处可去。 */
 const asSubpanel = (html) => html
@@ -39,7 +40,7 @@ document.querySelector('[data-content]').innerHTML = [
     renderAwards(data),
     renderSkills(data)
   ].map(asSubpanel).join('')}</div></section>`,
-  renderProjects(data),
+  renderProjects({ ...data, categories: data.hero.categories }),
   renderAbout(data),
   renderContact(data)
 ].join('');
@@ -50,6 +51,7 @@ attachImageFallbacks(document.querySelector('[data-content]'));
 initModal(document.getElementById('detailModal'), data);
 initMotion();
 initScrollProgress();
+initHeroReveal();
 initThreadField(data);
 
 document.addEventListener('click', (event) => {
@@ -59,5 +61,6 @@ document.addEventListener('click', (event) => {
   handleModalClick(event);
 });
 document.addEventListener('keydown', handleKeydown);
+document.addEventListener('keydown', handleNavKeydown);
 
 window.resumeData = data;

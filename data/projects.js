@@ -5,13 +5,14 @@ export const projects = {
   items: [
     {
       id: 'proj-1',
-      title: '岫云石品牌：东方美学首饰品牌 0→1',
+      title: '念此石品牌：东方美学首饰品牌 0→1',
       role: '项目负责人',
       medium: 'BRAND / 0→1',
       category: '品牌 / 商业',
       period: '品牌 / 商业 · 2024—至今',
       color: '#8fcbbe',
       image: media.projects.p01,
+      pages: media.portfolio.niancheBrand,
       subtitle: '让东方美学成为可以被日常佩戴的光。',
       description: '从品牌战略、用户研究到产品、包装与供应链，完整推进上海念此石珠宝从 0 到 1。'
     },
@@ -24,6 +25,7 @@ export const projects = {
       period: '艺术首饰 / 情感 · 2023',
       color: '#e8d9ce',
       image: media.projects.p02,
+      pages: media.portfolio.memoryAndAbsence,
       subtitle: '有些缺席不是空白，而是记忆留下的形状。',
       description: '以未来映射与场景叙事为线索，探索自助手次计划中人与物的陪伴关系。'
     },
@@ -36,6 +38,7 @@ export const projects = {
       period: '批判设计 · 2023',
       color: '#5a1410',
       image: media.projects.p03,
+      pages: media.portfolio.faithAndCommerce,
       subtitle: '当一串佛珠进入商业，它仍然只属于信仰吗？',
       description: '通过历史谱系、雍和宫地图与产品线研究，观察世俗消费如何重新定义神圣物件。'
     },
@@ -48,20 +51,113 @@ export const projects = {
       period: '可持续设计 · 2023',
       color: '#2f5b3b',
       image: media.projects.p04,
+      pages: media.portfolio.giftToEarth,
       subtitle: '材料来自土地，佩戴也应回到土地。',
       description: '以生物炭材料实验为起点，将森林、苔藓与可穿戴艺术组织成一场献给地球的展览。'
     },
     {
       id: 'proj-5',
-      title: '损伤之美：鹅卵石参与式设计先导计划',
-      role: '服务设计 / 公众参与',
-      medium: 'SERVICE / PARTICIPATION',
-      category: '服务设计 / 公众参与',
-      period: '服务设计 · 2023',
+      title: '美丽背后是伤害：水污染主题参与式设计',
+      role: '可穿戴艺术 / 公众参与',
+      medium: 'ART / PUBLIC ENGAGEMENT',
+      category: '可持续 / 公共参与',
+      period: '可持续设计 · 2024',
       color: '#2c4e8a',
       image: media.projects.p05,
-      subtitle: '让每一道损伤，都成为共同创作的入口。',
-      description: '通过服务蓝图、材料包与公众参与流程，邀请人们重新理解鹅卵石与“完美”的关系。'
+      pages: media.portfolio.beautyAndDamage,
+      subtitle: '不止是装饰，更是对污染的反思。',
+      description: '以油膜般斑斓的首饰装置呈现水污染的表象与伤害，并通过公众参与活动邀请人们亲手重现这种“美”，看见其背后的环境代价。'
+    },
+    {
+      id: 'proj-6',
+      title: '贡米新叙事：乡土情感导向的研学设计',
+      role: '毕业设计',
+      medium: 'CULTURE / SERVICE DESIGN',
+      category: '服务设计 / 乡村文化',
+      period: '毕业设计 · 2024',
+      color: '#a77b43',
+      image: media.projects.p06,
+      pages: media.portfolio.tributeRice,
+      subtitle: '让孩子在探索与共创中读懂家乡的稻米文化。',
+      description: '以陕西安康元庄村贡米产业为基础，设计情景式互动研学游戏，引导学生探索稻米文化，并将学习成果转化为贡米包装设计。'
+    },
+    {
+      id: 'proj-7',
+      title: 'K-LAB：Singularity Auto iC3 概念展厅',
+      role: '学术小组项目',
+      medium: 'SPACE / BRAND EXPERIENCE',
+      category: '空间 / 品牌体验',
+      period: '学术小组项目 · 2022',
+      color: '#6488b4',
+      image: media.projects.p07,
+      pages: media.portfolio.kLab,
+      subtitle: '为年轻消费者设计长期、可参与的汽车品牌体验空间。',
+      description: '围绕 Singularity Auto iC3，在赣州大学城规划品牌展示与沉浸式体验空间，结合车辆个性化、试驾、共创活动及购车咨询。'
+    },
+    {
+      id: 'proj-8',
+      title: 'RAGER：低门槛极限运动娱乐设施',
+      role: '学术小组项目',
+      medium: 'PRODUCT / EXPERIENCE DESIGN',
+      category: '产品 / 体验设计',
+      period: '学术小组项目 · 2022',
+      color: '#6f4a54',
+      image: media.projects.p08,
+      pages: media.portfolio.rager,
+      subtitle: '在安全、易上手的体验中释放压力与活力。',
+      description: '针对传统户外极限运动风险高、学习门槛高的问题，设计封闭式座舱与轮式结构，并以直观的推杆转向降低体验门槛。'
+    },
+    {
+      id: 'proj-9',
+      title: '佩戴记忆：叙事性首饰系列',
+      role: '个人项目',
+      medium: 'JEWELRY / MEMORY',
+      category: '艺术首饰 / 叙事',
+      period: '个人项目 · 2023',
+      color: '#cf8c9c',
+      image: media.projects.p09,
+      pages: media.portfolio.wearingMemories,
+      subtitle: '把记忆变成可佩戴、可阅读的物件。',
+      description: '以胸针和项链承载阅读与编织记忆的概念，将故事、照片与情绪线索转化为贴近身体的叙事首饰。'
+    },
+    {
+      id: 'proj-10',
+      title: '儿童精神科友好候诊空间设计',
+      role: '个人项目',
+      medium: 'SPACE / HEALTHCARE',
+      category: '空间 / 服务设计',
+      period: '个人项目 · 2022',
+      color: '#88a987',
+      image: media.projects.p10,
+      pages: media.portfolio.childFriendlyWaiting,
+      subtitle: '把候诊时间转化为支持儿童情绪与治疗的过程。',
+      description: '面向儿童及照护者设计游戏化候诊空间，结合运动与绘画活动、自然主题和即时互动反馈，缓解儿童焦虑并改善就诊体验。'
+    },
+    {
+      id: 'proj-11',
+      title: '无胶模块化纸板椅',
+      role: '个人项目',
+      medium: 'PRODUCT / STRUCTURAL DESIGN',
+      category: '产品 / 可持续设计',
+      period: '个人项目 · 2023',
+      color: '#bd8d5a',
+      image: media.projects.p11,
+      pages: media.portfolio.cardboardChair,
+      subtitle: '以模块互锁实现轻量、可拆卸且稳定承重的结构。',
+      description: '只使用模块单元的互锁与插接结构，不依赖胶粘剂，探索纸板材料在承重、拆装与轻量化上的可能。'
+    },
+    {
+      id: 'proj-12',
+      title: '环保引导型抗原自测卡',
+      role: '个人项目',
+      medium: 'PRODUCT / INFORMATION DESIGN',
+      category: '产品 / 可持续设计',
+      period: '个人项目 · 2022',
+      color: '#91b77e',
+      image: media.projects.p12,
+      pages: media.portfolio.ecoAntigenCard,
+      subtitle: '用清晰引导降低自测操作门槛，以环保材料减少包装负担。',
+      description: '围绕抗原自测步骤复杂和塑料包装污染问题，将操作流程可视化，并探索秸秆纤维卡片与纸浆模塑包装。'
     }
   ]
 };

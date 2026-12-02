@@ -24,7 +24,7 @@ export const copy = {
   projects: {
     eyebrow: 'THE EXHIBITION',
     title: '作品展厅',
-    note: '五个项目，五种材料与观看方式。<br>从品牌实践回到个人表达。'
+    note: '从品牌实践到个人探索，呈现不同材料与观看方式。'
   },
   milestones: {
     eyebrow: 'MILESTONES',

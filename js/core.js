@@ -6,8 +6,8 @@ const escapeAttribute = (value) => String(value)
   .replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;');
 
-export function mediaImage({ src, alt, label, color, className, style }) {
-  return `<img class="${escapeAttribute(className || '')}" src="${escapeAttribute(src)}" alt="${escapeAttribute(alt || '')}" data-fallback-title="${escapeAttribute(label || alt || '')}" data-fallback-color="${escapeAttribute(color || '#8fcbbe')}"${style ? ` style="${escapeAttribute(style)}"` : ''}>`;
+export function mediaImage({ src, alt, label, color, className, style, loading = 'lazy' }) {
+  return `<img class="${escapeAttribute(className || '')}" src="${escapeAttribute(src)}" alt="${escapeAttribute(alt || '')}" loading="${escapeAttribute(loading)}" decoding="async" data-fallback-title="${escapeAttribute(label || alt || '')}" data-fallback-color="${escapeAttribute(color || '#8fcbbe')}"${style ? ` style="${escapeAttribute(style)}"` : ''}>`;
 }
 
 export function attachImageFallbacks(root) {
@@ -33,7 +33,7 @@ export function attachImageFallbacks(root) {
         boxSizing: 'border-box',
         width: image.style.width || style.width,
         height: image.style.height || style.height,
-        minHeight: style.height === '0px' && !image.style.height ? '96px' : '',
+        minHeight: image.style.minHeight || style.minHeight || (style.height === '0px' && !image.style.height ? '96px' : ''),
         padding: '16px',
         overflow: 'hidden',
         backgroundColor: image.dataset.fallbackColor || '#8fcbbe',

@@ -33,6 +33,23 @@ export function handleKeydown(event) {
 function openDetail(id) {
   const project = projects.find((item) => item.id === id);
   if (!project) return;
+  const portfolioPages = project.pages?.length
+    ? `<details class="portfolio-pages">
+        <summary>查看完整系列 / VIEW SERIES · ${project.pages.length} 页</summary>
+        <div class="portfolio-page-list">${project.pages.map((src, index) => `
+          <figure>
+            ${mediaImage({
+              src,
+              alt: `${project.title} — 第 ${index + 1} 页`,
+              label: `${project.title} — 第 ${index + 1} 页`,
+              color: project.color,
+              className: 'portfolio-page-image',
+              style: 'display:block;width:100%;height:auto;min-height:180px'
+            })}
+            <figcaption>${String(index + 1).padStart(2, '0')} / ${String(project.pages.length).padStart(2, '0')}</figcaption>
+          </figure>`).join('')}</div>
+      </details>`
+    : '';
   modalContent.innerHTML = `
     <div class="modal-visual">
       ${mediaImage({
@@ -49,7 +66,9 @@ function openDetail(id) {
     <h3>${project.title}</h3>
     <p class="modal-subtitle">${project.subtitle}</p>
     <p>${project.description}</p>
-    <div class="modal-meta"><span>角色：${project.role}</span><span>类别：${project.category}</span></div>`;
+    <div class="modal-meta"><span>角色：${project.role}</span><span>类别：${project.category}</span></div>
+    ${portfolioPages}`;
+  modal.querySelector('.modal-panel').scrollTop = 0;
   attachImageFallbacks(modalContent);
   modal.setAttribute('aria-hidden', 'false');
   modalClose.focus();

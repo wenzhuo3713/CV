@@ -1,16 +1,17 @@
 # 简历网站 · 模块化框架
 
-此目录是实际部署到 GitHub Pages 的站点。原始 `styles.css` 保留作底层，全部新视觉集中在 `css/theme.css`（后加载、整层覆盖），想整体换风格只改这一层。
+此目录是实际部署到 GitHub Pages 的站点。原始 `styles.css` 保留作底层；整体视觉由最后加载的 `css/portfolio-redesign.css` 统一控制，基础皮肤仍保留在 `css/` 中。
 
 ## 目录
 
 ```
 index.html          页面外壳，只引入 js/main.js
-styles.css          原有视觉样式，未改动
+styles.css          底层样式与共享的首屏肖像渐显效果
 css/hero-chain.css  旧版珠链样式，已不再引用，保留备份
 css/theme.css       纸白视觉层：配色、字体、首屏线场、卡片、时间线、动效
 css/melius.css      melius 风格皮肤层：近黑底 + 橙色 + 圆角卡 + 顶部导航 + 跑马灯
 css/flim.css        flim 风格皮肤层：白底 + 黄橙高亮 + 超大标题 + 等宽标签 + 影像墙；删掉这层回到 melius
+css/portfolio-redesign.css  当前统一视觉层：极简黑白、朱红点缀、全屏目录菜单与编辑式作品展示
 data/               内容层：只改这里就能换内容
   profile.js        姓名、身份、简介、联系方式、页脚
   navigation.js     导航项；新增一项就多一个翻页入口
@@ -21,8 +22,9 @@ data/               内容层：只改这里就能换内容
   awards.js         奖项与里程碑
   about.js          关于与联系文案
   copy.js           各板块标题/按钮文案
-  media.js          全站唯一媒体清单：头像、项目图、简历 PDF
+  media.js          全站唯一媒体清单：头像、首页肖像、项目图、简历 PDF
   index.js          汇总导出，新增数据文件时要在这里登记
+assets/portfolio/pages/ 作品集 PDF 导出的 44 张高清系列页
 js/
   main.js           入口：组装板块 + 绑定事件
   core.js           公共小工具
@@ -39,12 +41,14 @@ server.js           本地预览服务
 - 改某段标题/按钮文字：改 `data/copy.js` 或对应板块的数据文件。
 - 改某个板块的 HTML 结构：只改 `js/sections/` 下同名文件，不影响其他板块。
 - 改交互逻辑：只改 `js/controllers/` 下对应文件。
-- 首屏线场：细线构成的动态编织场，五个节点代表“我的几个面向”，不指向项目。文案、面向、节点位置（x/y，取值 0–1）、按钮和底部路径都在 `data/hero.js`；节点 HTML 在 `js/sections/hero.js`；线场绘制与指针扰动在 `js/controllers/threadField.js`；视觉在 `css/theme.css` 的 `.thread-*` 段。增删节点只需改 `facets` 数组，不需要改控制器。
-- 首屏只讲人：主按钮是“关于我”，作品只作为底部三个路径入口的最后一个出现。项目内容在 `data/projects.js`，往下滚动才看到。
-- 翻页模式：整页不滚动，点导航切换面板，每个面板内部滚动。导航项在 `data/navigation.js`，`id` 必须对应一个 panel 的 id。目前 5 页：首页 / 经历 / 作品 / 关于 / 联系；教育、奖项、技能作为子块并进了「经历」页（在 `js/main.js` 用 `asSubpanel` 合并）。首页只介绍人，不含项目索引。
-- 首页信息卡：`data/hero.js` 的 `annotations`（NOW / BASE / FOCUS），跟指针做视差，位置由 x/y（0–1）控制；线场交互仍在 `threadField.js`。线场颜色读 CSS 变量 `--thread-ink` / `--thread-accent`，所以换皮肤时线也会跟着变色。
-- 换整体风格：保留结构不动，只切换 `index.html` 里 `css/` 这一组的引用，从后往前删：
-  - 当前 flim：白底 + `#fecc33` 黄高亮 + 超大标题，隐藏跑马灯、打开首屏巨型字
+- 首屏线场：动态细线作为首页背景，指针仍会扰动线条；绘制与交互在 `js/controllers/threadField.js`，视觉颜色读取 CSS 变量 `--thread-ink` / `--thread-accent`。
+- 首页开场：橙色纸感海报以左侧人物剪影和右侧姓名字样呈现；访客需把鼠标移到剪影轮廓上，照片才会缓慢渐显；完整显示后即可点击剪影打开全屏目录。艺术作品、设计作品和创业项目分类可在作品页筛选，也可从目录切换；点击目录左上角 W 标记会重看开场。揭晓交互在 `js/controllers/heroReveal.js`。
+- 作品分类：`data/hero.js` 的 `categories` 是开场、作品筛选和全屏目录共用的分类配置及项目映射，固定为艺术作品、设计作品、创业项目。筛选和重置集中在 `js/controllers/projectCategories.js`；选择分类后只显示对应项目，“全部作品”会恢复全部项目。
+- 翻页模式：整页不滚动，点导航切换面板，每个面板内部滚动。导航项在 `data/navigation.js`，`id` 必须对应一个 panel 的 id。目前 5 个内容面板：开篇 / 经历 / 全部作品 / 关于 / 联系；目录不再列出开篇，左上角 W 标记用于返回开场。教育、奖项、技能作为子块并进了「经历」页（在 `js/main.js` 用 `asSubpanel` 合并），秘书长校园经历也列在经历时间轴中。关于页只展示爱好：登雪山、潜水、小提琴。开篇是人物剪影揭晓入口，点击后打开全屏目录，不再显示独立的自我介绍页。
+- 首页肖像：侧面照透明抠图在 `assets/images/hero-portrait-profile.png`，由 `data/media.js` 的 `heroPortraits.profile` 管理；透明剪影蒙版单独保存在 `heroPortraits.profileMask`。同一张照片用于左侧初始剪影和移入后的揭晓效果。
+- 视觉与交互：`css/portfolio-redesign.css` 在三套基础皮肤之后加载，以浅灰、黑色和朱红建立统一的编辑式视觉；目录按钮展开全屏导航，左侧提供作品分类，右侧提供全部作品、经历、关于、联系和 3D 模型入口；左上角 W 标记返回开场。作品页以逐项目纵向翻页陈列、滚动吸附和错位图像预览呈现；导航逻辑在 `js/controllers/navigation.js`。
+- 换整体风格：基础皮肤仍通过 `index.html` 中 `css/` 这一组引用切换；`css/portfolio-redesign.css` 是当前最后加载的统一视觉层，切换底层皮肤时它仍会覆盖全站主色与布局。
+  - 当前基础皮肤 flim：白底 + `#fecc33` 黄高亮 + 超大标题，隐藏跑马灯、打开首屏巨型字
   - 删掉 `css/flim.css` → melius：近黑底 + 橙 + 顶部导航 + 跑马灯
   - 再删掉 `css/melius.css` → 纸白：暖米白 + 朱红 + 左侧栏
   - 巨型字和跑马灯都由 `data/hero.js` 的 caption / eyebrow / facets 自动生成，不需要手改 HTML。
@@ -62,6 +66,7 @@ server.js           本地预览服务
   period: '2025.01 — 2025.03',
   color: '#8fcbbe',
   image: media.projects.p06,
+  pages: media.portfolio.tributeRice,
   subtitle: '一句话钩子',
   description: '背景、方法、你的职责和结果。'
 }
@@ -69,11 +74,12 @@ server.js           本地预览服务
 
 ## 如何更换插图
 
-1. 将头像放入 `assets/images/avatar.webp`；五张作品封面依次放入 `assets/images/projects/01-cover.webp` 至 `05-cover.webp`。简历 PDF 放入 `assets/resume/王文卓-简历.pdf`。
-2. 打开 `data/media.js`，在 `avatar`、`projects.p01`—`projects.p05` 或 `resumePdf` 对应位置更新路径。项目图命名使用两位序号加 `-cover.webp`，例如 `03-cover.webp`；新增项目时先在 `projects` 清单新增语义 key，再在 `data/projects.js` 中引用该 key。
-3. 保留相同文件名时，只需替换目录里的文件，不用改数据代码。图片加载失败会显示带标题的纯色占位块。
+1. 将头像放入 `assets/images/avatar.webp`，简历 PDF 放入 `assets/resume/王文卓-简历.pdf`。
+2. 首页人物图使用透明 PNG，放入 `assets/images/hero-portrait-profile.png`；若修改文件名，只需同步修改 `data/media.js` 的 `heroPortraits.profile`。同一张侧面照用于左侧开场剪影及移入后的渐显效果；对应白色透明蒙版是 `assets/images/hero-portrait-profile-mask.png`，由 `heroPortraits.profileMask` 管理。这些图不会替换简历头像 `avatar`。
+3. 作品集系列页位于 `assets/portfolio/pages/`，按两位页码命名为 `01.jpg`—`44.jpg`。系列页组在 `data/media.js` 的 `portfolio` 中维护；作品封面和系列页在 `data/projects.js` 中通过 `image` 和 `pages` 关联。
+4. 要更换某张系列页，覆盖对应页码的 JPG 即可；要新增系列，先把页面图放入该目录，再在 `data/media.js` 增加系列 key，并在 `data/projects.js` 添加作品条目引用封面与页面组。作品详情中的“查看完整系列”会展示关联页面；图片加载失败会显示带标题的纯色占位块。
 
-仓库中的图片和 PDF 均为可替换的占位文件，不包含真实作品图或简历内容。
+提供的 137 MB 原始 PDF 不直接放进仓库；44 页已导出为约 15 MB 的高清 JPG 系列页，适合静态网页托管。头像和简历 PDF 仍是可替换文件。
 
 ## 本地预览
 

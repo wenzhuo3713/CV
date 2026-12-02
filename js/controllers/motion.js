@@ -42,11 +42,16 @@ export function initScrollProgress() {
   const bar = document.querySelector('[data-scroll-progress]');
   if (!bar) return;
   const update = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = max > 0 ? window.scrollY / max : 0;
+    const activePanel = document.querySelector('.panel.active');
+    const max = activePanel ? activePanel.scrollHeight - activePanel.clientHeight : 0;
+    const progress = max > 0 ? activePanel.scrollTop / max : 0;
     bar.style.width = `${Math.min(100, Math.max(0, progress * 100))}%`;
   };
-  window.addEventListener('scroll', update, { passive: true });
+
+  const panels = document.querySelectorAll('.panel');
+  panels.forEach((panel) => panel.addEventListener('scroll', update, { passive: true }));
+  const observer = new MutationObserver(update);
+  panels.forEach((panel) => observer.observe(panel, { attributes: true, attributeFilter: ['class'] }));
   window.addEventListener('resize', update);
   update();
 }

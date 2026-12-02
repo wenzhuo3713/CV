@@ -1,7 +1,7 @@
 export const about = {
-  eyebrow: 'ABOUT',
-  title: '关于我',
-  quote: '“我相信设计是把复杂的感受，变成可以被握住的东西。”'
+  eyebrow: 'INTERESTS / OUTSIDE WORK',
+  title: '爱好',
+  hobbies: ['登雪山', '潜水', '小提琴']
 };
 
 export const contact = {
