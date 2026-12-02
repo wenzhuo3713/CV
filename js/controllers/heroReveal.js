@@ -80,7 +80,7 @@ export function initHeroReveal() {
       hideTimer = window.setTimeout(() => {
         gate.hidden = true;
         openNavigationMenu();
-      }, 1450);
+      }, 500);
     } else {
       gate.hidden = true;
       openNavigationMenu();

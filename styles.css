@@ -314,7 +314,7 @@ button { font: inherit; }
   color: #281c17;
   --gate-ink: #241a16;
   --gate-highlight: #f0c64c;
-  transition: opacity 1.3s cubic-bezier(.2,.7,.2,1), visibility 0s linear 1.3s;
+  transition: opacity .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s;
 }
 .hero-gate[hidden] { display: none; }
 .hero-gate[data-stage="choices"] {
@@ -407,7 +407,7 @@ button { font: inherit; }
 .hero-gate-photo {
   z-index: 2;
   clip-path: circle(0 at var(--hero-reveal-x, 50%) var(--hero-reveal-y, 48%));
-  transition: clip-path 4.8s cubic-bezier(.2,.7,.2,1);
+  transition: clip-path 2.4s cubic-bezier(.2,.7,.2,1);
 }
 .hero-gate[data-active] .hero-gate-photo {
   clip-path: circle(var(--hero-reveal-radius, 150vmax) at var(--hero-reveal-x, 50%) var(--hero-reveal-y, 48%));

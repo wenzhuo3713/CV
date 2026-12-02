@@ -4,7 +4,7 @@ import { renderNavigation, handleNavClick, handleNavKeydown } from './controller
 import { handleFilterClick } from './controllers/filters.js';
 import { initModal, handleDetailClick, handleModalClick, handleKeydown } from './controllers/modal.js';
 import { initMotion, initScrollProgress } from './controllers/motion.js';
-import { initHeroReveal } from './controllers/heroReveal.js';
+import { initHeroReveal } from './controllers/heroReveal.js?v=hero-2p4s-20261202';
 import { initThreadField } from './controllers/threadField.js';
 import { renderHero } from './sections/hero.js';
 import { renderResume } from './sections/resume.js';
