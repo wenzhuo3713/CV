@@ -44,7 +44,7 @@ function openDetail(id) {
               label: `${project.title} — 第 ${index + 1} 页`,
               color: project.color,
               className: 'portfolio-page-image',
-              style: 'display:block;width:100%;height:auto;min-height:180px'
+              style: 'display:block;width:auto;height:auto;max-width:100%;object-fit:contain'
             })}
             <figcaption>${String(index + 1).padStart(2, '0')} / ${String(project.pages.length).padStart(2, '0')}</figcaption>
           </figure>`).join('')}</div>

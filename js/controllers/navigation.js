@@ -118,10 +118,7 @@ export function activatePanel(id) {
   document.querySelectorAll('.panel').forEach((item) => {
     const active = item === target;
     item.classList.toggle('active', active);
-    if (active) {
-      item.scrollTop = 0;
-      item.querySelectorAll('[data-reveal], .resume-entry').forEach((node) => node.classList.add('in'));
-    }
+    if (active) item.scrollTop = 0;
   });
   document.querySelectorAll('.nav-btn[data-target]').forEach((button) => {
     const active = button.dataset.target === id && !(id === 'projects' && document.body.dataset.activeCategory);

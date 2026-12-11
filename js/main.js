@@ -1,10 +1,10 @@
 import { data } from '../data/index.js';
 import { attachImageFallbacks } from './core.js';
-import { renderNavigation, handleNavClick, handleNavKeydown } from './controllers/navigation.js';
+import { renderNavigation, handleNavClick, handleNavKeydown } from './controllers/navigation.js?v=portfolio-20261211';
 import { handleFilterClick } from './controllers/filters.js';
-import { initModal, handleDetailClick, handleModalClick, handleKeydown } from './controllers/modal.js';
+import { initModal, handleDetailClick, handleModalClick, handleKeydown } from './controllers/modal.js?v=portfolio-20261211';
 import { initMotion, initScrollProgress } from './controllers/motion.js';
-import { initHeroReveal } from './controllers/heroReveal.js?v=hero-2p4s-20261202';
+import { initHeroReveal } from './controllers/heroReveal.js?v=portfolio-20261211';
 import { initThreadField } from './controllers/threadField.js';
 import { renderHero } from './sections/hero.js';
 import { renderResume } from './sections/resume.js';

@@ -17,6 +17,7 @@ export function initHeroReveal() {
   let readyTimer = 0;
   let hideTimer = 0;
   let revealed = false;
+  let pendingEnter = false;
 
   function setHint(title, detail, label) {
     if (hint) hint.textContent = title;
@@ -63,11 +64,17 @@ export function initHeroReveal() {
       '点击剪影，打开网站目录 · 02 / 02 ↗',
       '肖像已显现，点击剪影打开网站目录'
     );
+    if (pendingEnter) enterDirectory(!reducedMotion);
   }
 
   function enterDirectory(animate = true) {
-    if (revealed || !gate.hasAttribute('data-ready')) return;
+    if (revealed) return;
+    if (!gate.hasAttribute('data-ready')) {
+      pendingEnter = gate.hasAttribute('data-active');
+      return;
+    }
     revealed = true;
+    pendingEnter = false;
     window.clearTimeout(readyTimer);
     readyTimer = 0;
     clearProjectCategory();
@@ -79,8 +86,8 @@ export function initHeroReveal() {
     if (animate) {
       hideTimer = window.setTimeout(() => {
         gate.hidden = true;
-        openNavigationMenu();
       }, 500);
+      openNavigationMenu();
     } else {
       gate.hidden = true;
       openNavigationMenu();
@@ -112,6 +119,7 @@ export function initHeroReveal() {
     trigger.addEventListener('click', () => {
       if (!revealed) return;
       revealed = false;
+      pendingEnter = false;
       window.clearTimeout(readyTimer);
       readyTimer = 0;
       window.clearTimeout(hideTimer);
