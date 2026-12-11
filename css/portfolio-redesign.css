@@ -573,8 +573,8 @@ body.menu-open { overflow: hidden; }
 }
 
 .viewport .project-page-counter > span {
-  font: 400 clamp(64px, 10vw, 132px)/.72 var(--folio-serif);
-  letter-spacing: -.08em;
+  font: 400 clamp(36px, 4.4vw, 58px)/.9 var(--folio-serif);
+  letter-spacing: -.04em;
 }
 
 .viewport .project-page-counter small {
@@ -587,9 +587,9 @@ body.menu-open { overflow: hidden; }
   position: relative;
   grid-column: 1;
   grid-row: 1;
-  width: 92%;
+  width: 100%;
   aspect-ratio: 3 / 2;
-  margin-left: 8%;
+  margin-left: 0;
 }
 
 .viewport .project-image {
@@ -631,6 +631,7 @@ body.menu-open { overflow: hidden; }
 .viewport .project-page-category {
   margin: 0 0 18px;
   color: var(--project);
+  color: color-mix(in srgb, var(--project) 68%, white);
   font: 600 10px/1.5 var(--folio-sans);
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -672,7 +673,7 @@ body.menu-open { overflow: hidden; }
   letter-spacing: .12em;
 }
 
-.viewport .project-page-action i { color: var(--project); font-size: 15px; font-style: normal; }
+.viewport .project-page-action i { color: var(--project); color: color-mix(in srgb, var(--project) 68%, white); font-size: 15px; font-style: normal; }
 .viewport .project-page-turn {
   position: absolute;
   right: 0;
@@ -686,11 +687,11 @@ body.menu-open { overflow: hidden; }
   letter-spacing: .14em;
 }
 
-.viewport .project-page-turn span { color: var(--project); font-size: 14px; }
+.viewport .project-page-turn span { color: var(--project); color: color-mix(in srgb, var(--project) 68%, white); font-size: 14px; }
 .viewport .project-page:nth-child(even) { grid-template-columns: minmax(300px, .8fr) minmax(0, 1.1fr); }
 .viewport .project-page:nth-child(even) .project-page-media {
   grid-column: 2;
-  margin-right: 8%;
+  margin-right: 0;
   margin-left: 0;
 }
 
@@ -882,7 +883,7 @@ body.menu-open .viewport .back-to-menu { display: none; }
   color: var(--folio-accent);
   font: 400 22px/1.45 var(--folio-serif);
 }
-.viewport .modal-content .modal-subtitle { color: var(--project); }
+.viewport .modal-content .modal-subtitle { color: var(--project); color: color-mix(in srgb, var(--project) 68%, white); }
 .viewport .modal-medium { background: var(--folio-accent); color: #fff; }
 .viewport .modal-meta { border-color: var(--folio-line); color: var(--folio-muted); }
 .viewport .portfolio-pages { border-color: var(--folio-line); scroll-snap-align: start; }
@@ -1016,7 +1017,7 @@ body.menu-open .viewport .back-to-menu { display: none; }
     padding: 58px 0 52px;
   }
   .viewport .project-page-counter { top: 16px; }
-  .viewport .project-page-counter > span { font-size: clamp(58px, 16vw, 78px); line-height: .95; }
+  .viewport .project-page-counter > span { font-size: clamp(30px, 8vw, 44px); line-height: 1; }
   .viewport .project-page-media {
     grid-column: 1;
     grid-row: auto;
