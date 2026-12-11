@@ -4,9 +4,9 @@ import { renderNavigation, handleNavClick, handleNavKeydown } from './controller
 import { handleFilterClick } from './controllers/filters.js';
 import { initModal, handleDetailClick, handleModalClick, handleKeydown } from './controllers/modal.js?v=portfolio-20261211';
 import { initMotion, initScrollProgress } from './controllers/motion.js';
-import { initHeroReveal } from './controllers/heroReveal.js?v=portfolio-20261211';
+import { initHeroEntry } from './controllers/heroEntry.js?v=home-reveal-20261211';
 import { initThreadField } from './controllers/threadField.js';
-import { renderHero } from './sections/hero.js';
+import { renderHero } from './sections/hero.js?v=home-reveal-20261211';
 import { renderResume } from './sections/resume.js';
 import { renderEducation } from './sections/education.js';
 import { renderAwards } from './sections/awards.js';
@@ -51,7 +51,7 @@ attachImageFallbacks(document.querySelector('[data-content]'));
 initModal(document.getElementById('detailModal'), data);
 initMotion();
 initScrollProgress();
-initHeroReveal();
+initHeroEntry();
 initThreadField(data);
 
 document.addEventListener('click', (event) => {

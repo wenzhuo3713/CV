@@ -5,7 +5,7 @@ const portfolioPages = Array.from({ length: 44 }, (_, index) =>
 export const media = {
   avatar: './assets/images/avatar.webp',
   heroPortraits: {
-    profile: './assets/images/hero-portrait-profile.png',
+    profile: './assets/images/hero-portrait-home.jpg',
     profileMask: './assets/images/hero-portrait-profile-mask.png'
   },
   resumePdf: './assets/resume/王文卓-简历.pdf',

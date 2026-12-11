@@ -1,16 +1,19 @@
 import { openNavigationMenu } from './navigation.js';
 import { clearProjectCategory } from './projectCategories.js';
 
-export function initHeroReveal() {
+export function initHeroEntry() {
   const gate = document.querySelector('[data-hero-gate]');
   const portrait = gate && gate.querySelector('[data-hero-portrait]');
-  const silhouette = portrait && portrait.querySelector('[data-hero-silhouette]');
-  if (!gate || !portrait || !silhouette) return;
+  if (!gate || !portrait) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const body = document.body;
+  const silhouette = portrait.querySelector('[data-hero-silhouette]');
+  const photo = portrait.querySelector('.hero-gate-photo');
   const hint = gate.querySelector('[data-hero-hint]');
   const hintDetail = gate.querySelector('[data-hero-hint-detail]');
+  if (!silhouette || !photo) return;
+
   let maskPixels = null;
   let maskWidth = 0;
   let maskHeight = 0;
@@ -60,54 +63,27 @@ export function initHeroReveal() {
     readyTimer = 0;
     gate.setAttribute('data-ready', '');
     setHint(
-      '找到了！',
-      '点击剪影，打开网站目录 · 02 / 02 ↗',
-      '肖像已显现，点击剪影打开网站目录'
+      '肖像已显现',
+      '点击白色剪影，打开网站目录 · 02 / 02 ↗',
+      '肖像已显现，点击白色剪影打开网站目录'
     );
-    if (pendingEnter) enterDirectory(!reducedMotion);
-  }
-
-  function enterDirectory(animate = true) {
-    if (revealed) return;
-    if (!gate.hasAttribute('data-ready')) {
-      pendingEnter = gate.hasAttribute('data-active');
-      return;
-    }
-    revealed = true;
-    pendingEnter = false;
-    window.clearTimeout(readyTimer);
-    readyTimer = 0;
-    clearProjectCategory();
-    body.dataset.homeRevealed = 'true';
-    gate.setAttribute('aria-hidden', 'true');
-    gate.inert = true;
-
-    window.clearTimeout(hideTimer);
-    if (animate) {
-      hideTimer = window.setTimeout(() => {
-        gate.hidden = true;
-      }, 500);
-      openNavigationMenu();
-    } else {
-      gate.hidden = true;
-      openNavigationMenu();
-    }
+    if (pendingEnter) enterDirectory();
   }
 
   function beginReveal() {
     if (revealed || gate.hasAttribute('data-active')) return;
     gate.setAttribute('data-active', '');
     setHint(
-      '正在揭开肖像…',
-      '等待肖像显现 · 01 / 02',
-      '正在显现肖像，请稍候'
+      '肖像渐显中…',
+      '点击剪影可在显现后进入目录 · 01 / 02',
+      '肖像正在渐显，点击剪影后进入网站目录'
     );
     if (reducedMotion) {
       markReady();
       return;
     }
 
-    const transition = window.getComputedStyle(portrait.querySelector('.hero-gate-photo'));
+    const transition = window.getComputedStyle(photo);
     const toMilliseconds = (value) => Number.parseFloat(value) * (value.trim().endsWith('ms') ? 1 : 1000);
     const durations = transition.transitionDuration.split(',').map(toMilliseconds);
     const delays = transition.transitionDelay.split(',').map(toMilliseconds);
@@ -115,36 +91,56 @@ export function initHeroReveal() {
     readyTimer = window.setTimeout(markReady, revealDuration + 100);
   }
 
+  function enterDirectory() {
+    if (revealed) return;
+    if (!gate.hasAttribute('data-ready')) {
+      pendingEnter = true;
+      beginReveal();
+      return;
+    }
+    revealed = true;
+    pendingEnter = false;
+    clearProjectCategory();
+    body.dataset.homeRevealed = 'true';
+    gate.setAttribute('aria-hidden', 'true');
+    gate.inert = true;
+
+    window.clearTimeout(readyTimer);
+    readyTimer = 0;
+    window.clearTimeout(hideTimer);
+    if (reducedMotion) {
+      gate.hidden = true;
+    } else {
+      hideTimer = window.setTimeout(() => { gate.hidden = true; }, 500);
+    }
+    openNavigationMenu();
+  }
+
   document.querySelectorAll('[data-target="intro"]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       if (!revealed) return;
       revealed = false;
-      pendingEnter = false;
-      window.clearTimeout(readyTimer);
-      readyTimer = 0;
       window.clearTimeout(hideTimer);
       gate.hidden = false;
       gate.inert = false;
       gate.removeAttribute('aria-hidden');
       gate.setAttribute('aria-label', '作品集开场');
-      gate.dataset.stage = 'portrait';
       gate.removeAttribute('data-active');
       gate.removeAttribute('data-ready');
       portrait.style.removeProperty('--hero-reveal-x');
       portrait.style.removeProperty('--hero-reveal-y');
       portrait.style.removeProperty('--hero-reveal-radius');
       setHint(
-        '把鼠标移到黑色剪影上',
-        '寻找隐藏肖像 · 01 / 02',
-        '黑色剪影。把鼠标移到剪影上，肖像会逐渐显现'
+        '移到白色剪影上，显现肖像',
+        '点击剪影进入目录 · 01 / 02',
+        '把鼠标移到白色剪影上显示肖像，点击进入作品集目录'
       );
       body.dataset.homeRevealed = 'false';
     });
   });
 
   portrait.addEventListener('pointermove', (event) => {
-    if (gate.dataset.stage !== 'portrait' || gate.hasAttribute('data-active')) return;
-    if (!isOverSilhouette(event)) return;
+    if (revealed || gate.hasAttribute('data-active') || !isOverSilhouette(event)) return;
     const rect = portrait.getBoundingClientRect();
     const revealX = event.clientX - rect.left;
     const revealY = event.clientY - rect.top;
@@ -157,9 +153,8 @@ export function initHeroReveal() {
     beginReveal();
   });
 
-  portrait.addEventListener('click', () => enterDirectory(!reducedMotion));
-
-  portrait.querySelector('.hero-gate-photo')?.addEventListener('transitionend', (event) => {
+  portrait.addEventListener('click', enterDirectory);
+  photo.addEventListener('transitionend', (event) => {
     if (event.propertyName !== 'clip-path') return;
     markReady();
   });

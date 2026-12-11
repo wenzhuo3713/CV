@@ -1,13 +1,13 @@
 import { mediaImage, panel } from '../core.js';
-import { media } from '../../data/media.js';
+import { media } from '../../data/media.js?v=home-reveal-20261211';
 
 export function renderHero({ hero }) {
   const jumbo = `${hero.caption[0]} <em>${hero.caption[1]}</em>`;
-  const revealPhoto = mediaImage({
+  const portraitImage = mediaImage({
     src: media.heroPortraits.profile,
     alt: '',
     label: '首页人物肖像',
-    color: 'var(--e-accent-bright)',
+    color: '#000000',
     className: 'hero-gate-photo',
     loading: 'eager'
   });
@@ -24,16 +24,16 @@ export function renderHero({ hero }) {
         <span>WANG</span>
       </div>
       <button class="hero-gate-portrait" data-hero-portrait type="button"
-              aria-label="黑色剪影。把鼠标移到剪影上，肖像会逐渐显现"
+              aria-label="把鼠标移到白色剪影上显示肖像，点击进入作品集目录"
               aria-describedby="hero-gate-hint">
         <span class="hero-gate-silhouette" data-hero-silhouette
               data-silhouette-mask="${media.heroPortraits.profileMask}" aria-hidden="true"
               style="--hero-mask-image:url('${media.heroPortraits.profileMask}')"></span>
-        ${revealPhoto}
+        ${portraitImage}
       </button>
       <p class="hero-gate-enter" id="hero-gate-hint" aria-live="polite">
-        <span data-hero-hint>把鼠标移到黑色剪影上</span>
-        <small data-hero-hint-detail>寻找隐藏肖像 · 01 / 02</small>
+        <span data-hero-hint>移到白色剪影上，显现肖像</span>
+        <small data-hero-hint-detail>点击剪影进入目录 · 01 / 02</small>
       </p>
       <span class="hero-gate-index" aria-hidden="true">WANG WENZHUO <i>·</i> 2026</span>
     </div>`, 'hero-panel');
