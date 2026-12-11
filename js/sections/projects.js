@@ -7,18 +7,6 @@ export function renderProjects({ projects, copy, categories }) {
 
   const cards = projects.items.map((project, index) => {
     const category = categoryByProject.get(project.id);
-    const echo = project.pages?.[0]
-      ? `<div class="project-page-echo" aria-hidden="true">
-          ${mediaImage({
-            src: project.pages[0],
-            alt: '',
-            label: project.title,
-            color: project.color,
-            className: 'project-page-echo-photo',
-            style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain'
-          })}
-        </div>`
-      : '';
 
     return `
     <article class="proj-card project-page" data-reveal data-category="${project.category}"
@@ -30,7 +18,6 @@ export function renderProjects({ projects, copy, categories }) {
       </div>
 
       <div class="project-page-media">
-        ${echo}
         <div class="project-image" style="--project:${project.color}">
           ${mediaImage({
             src: project.image,

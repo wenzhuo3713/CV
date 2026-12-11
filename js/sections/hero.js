@@ -1,5 +1,5 @@
 import { mediaImage, panel } from '../core.js';
-import { media } from '../../data/media.js?v=home-reveal-20261211';
+import { media } from '../../data/media.js?v=portfolio-covers-v4-20261211';
 
 export function renderHero({ hero }) {
   const jumbo = `${hero.caption[0]} <em>${hero.caption[1]}</em>`;

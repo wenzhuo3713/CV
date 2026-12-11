@@ -1,4 +1,4 @@
-import { data } from '../data/index.js';
+import { data } from '../data/index.js?v=portfolio-covers-v4-20261211';
 import { attachImageFallbacks } from './core.js';
 import { renderNavigation, handleNavClick, handleNavKeydown } from './controllers/navigation.js?v=portfolio-20261211';
 import { handleFilterClick } from './controllers/filters.js';
@@ -11,7 +11,7 @@ import { renderResume } from './sections/resume.js';
 import { renderEducation } from './sections/education.js';
 import { renderAwards } from './sections/awards.js';
 import { renderSkills } from './sections/skills.js';
-import { renderProjects } from './sections/projects.js?v=0b3f323';
+import { renderProjects } from './sections/projects.js?v=portfolio-covers-v3-20261211';
 import { renderAbout } from './sections/about.js';
 import { renderContact } from './sections/contact.js';
 

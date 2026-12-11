@@ -4,7 +4,7 @@ export const hero = {
   lead: '这三个身份在我这里不是三张名片，而是同一件事的三个面向：观察人、做东西、让它真正发生。产品设计出身，做过品牌从 0 到 1，现在在艺术、科技与商业的交叉处继续学习。',
   categories: [
     { id: 'artist', title: '艺术作品', label: 'ART & JEWELRY', focus: '首饰作品 · 绘画', placeholder: '首饰作品与绘画', projectIds: ['proj-2', 'proj-3', 'proj-4', 'proj-5', 'proj-9'] },
-    { id: 'designer', title: '设计作品', label: 'PRODUCT DESIGN', focus: '产品设计 · 体验设计', placeholder: '产品与体验设计', projectIds: ['proj-6', 'proj-7', 'proj-8', 'proj-10', 'proj-11', 'proj-12'] },
+    { id: 'designer', title: '设计作品', label: 'PRODUCT DESIGN', focus: '产品设计 · 体验设计', placeholder: '产品与体验设计', projectIds: ['proj-6', 'proj-7', 'proj-10', 'proj-11', 'proj-12'] },
     { id: 'founder', title: '创业项目', label: 'VENTURE', focus: '念此石 · 东方美学品牌', placeholder: '念此石品牌实践', projectIds: ['proj-1'] }
   ],
   caption: ['WANG', 'WENZHUO'],

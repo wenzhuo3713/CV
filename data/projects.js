@@ -1,4 +1,4 @@
-import { media } from './media.js';
+import { media } from './media.js?v=portfolio-covers-v4-20261211';
 
 export const projects = {
   title: '项目经验',
@@ -83,29 +83,16 @@ export const projects = {
     },
     {
       id: 'proj-7',
-      title: 'K-LAB：Singularity Auto iC3 概念展厅',
+      title: '概念展厅与极限运动设施体验设计',
       role: '学术小组项目',
-      medium: 'SPACE / BRAND EXPERIENCE',
-      category: '空间 / 品牌体验',
+      medium: 'SPACE / PRODUCT EXPERIENCE',
+      category: '空间 / 产品体验',
       period: '学术小组项目 · 2022',
       color: '#6488b4',
       image: media.projects.p07,
       pages: media.portfolio.kLab,
-      subtitle: '为年轻消费者设计长期、可参与的汽车品牌体验空间。',
-      description: '围绕 Singularity Auto iC3，在赣州大学城规划品牌展示与沉浸式体验空间，结合车辆个性化、试驾、共创活动及购车咨询。'
-    },
-    {
-      id: 'proj-8',
-      title: 'RAGER：低门槛极限运动娱乐设施',
-      role: '学术小组项目',
-      medium: 'PRODUCT / EXPERIENCE DESIGN',
-      category: '产品 / 体验设计',
-      period: '学术小组项目 · 2022',
-      color: '#6f4a54',
-      image: media.projects.p08,
-      pages: media.portfolio.rager,
-      subtitle: '在安全、易上手的体验中释放压力与活力。',
-      description: '针对传统户外极限运动风险高、学习门槛高的问题，设计封闭式座舱与轮式结构，并以直观的推杆转向降低体验门槛。'
+      subtitle: '从汽车品牌体验空间到低门槛极限运动设施，探索空间与产品的互动体验。',
+      description: '整合两个学术小组项目：K-LAB 为 Singularity Auto iC3 设计可参与的汽车品牌体验展厅，结合展示、试驾与共创；RAGER 通过封闭座舱、轮式结构和直观转向，降低极限运动的体验门槛。'
     },
     {
       id: 'proj-9',
@@ -135,29 +122,28 @@ export const projects = {
     },
     {
       id: 'proj-11',
-      title: '无胶模块化纸板椅',
+      title: '可持续产品设计：模块纸板椅与环保自测卡',
       role: '个人项目',
-      medium: 'PRODUCT / STRUCTURAL DESIGN',
+      medium: 'SUSTAINABLE PRODUCT DESIGN',
       category: '产品 / 可持续设计',
-      period: '个人项目 · 2023',
+      period: '个人项目 · 2022—2023',
       color: '#bd8d5a',
       image: media.projects.p11,
       pages: media.portfolio.cardboardChair,
-      subtitle: '以模块互锁实现轻量、可拆卸且稳定承重的结构。',
-      description: '只使用模块单元的互锁与插接结构，不依赖胶粘剂，探索纸板材料在承重、拆装与轻量化上的可能。'
+      subtitle: '以模块纸板结构与环保自测卡，探索可持续材料与清晰的信息体验。',
+      description: '整合无胶模块化纸板椅与环保引导型抗原自测卡：前者以互锁插接实现轻量、可拆卸且稳定承重；后者将操作流程可视化，并探索秸秆纤维卡片与纸浆模塑包装。'
     },
     {
       id: 'proj-12',
-      title: '环保引导型抗原自测卡',
+      title: '“印象”抓板：猫抓画互动家具',
       role: '个人项目',
-      medium: 'PRODUCT / INFORMATION DESIGN',
-      category: '产品 / 可持续设计',
-      period: '个人项目 · 2022',
+      medium: 'PET PRODUCT / MODULAR SCRATCHER',
+      category: '宠物用品 / 家居产品',
+      period: '个人项目',
       color: '#91b77e',
       image: media.projects.p12,
-      pages: media.portfolio.ecoAntigenCard,
-      subtitle: '用清晰引导降低自测操作门槛，以环保材料减少包装负担。',
-      description: '围绕抗原自测步骤复杂和塑料包装污染问题，将操作流程可视化，并探索秸秆纤维卡片与纸浆模塑包装。'
+      subtitle: '让猫咪的日常抓挠，成为一幅不断生长的家居画作。',
+      description: '“印象”抓板将猫咪的抓挠行为转化为可持续更新的猫抓画。木框结构搭配可替换、可组合的彩色麻绳卷轴，既为猫咪提供玩耍空间，也让留下的痕迹成为家居装饰。'
     }
   ]
 };
