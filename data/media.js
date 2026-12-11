@@ -9,18 +9,20 @@ export const media = {
     profileMask: './assets/images/hero-portrait-profile-mask.png'
   },
   resumePdf: './assets/resume/王文卓-简历.pdf',
+  // 封面统一为 3:2 横版（完整保留原图内容，模糊铺底补足画幅）
+  // 原图仍保留在 assets/images/projects/ 与 assets/portfolio/pages/，未改动
   projects: {
-    p01: './assets/images/projects/cover-nianche.jpg',
-    p02: './assets/images/projects/cover-latest-solitude.jpg',
-    p03: './assets/images/projects/cover-faith-commerce.jpg',
-    p04: './assets/images/projects/cover-gift-to-earth.jpg',
-    p05: './assets/images/projects/cover-water-pollution.jpg',
-    p06: './assets/images/projects/cover-rice-culture.jpg',
-    p07: './assets/images/projects/cover-concept-rager.jpg',
-    p09: portfolioPages[41],
-    p10: portfolioPages[42],
-    p11: './assets/images/projects/cover-cardboard-antigen.jpg',
-    p12: './assets/images/projects/cover-cat-scratcher.jpg'
+    p01: './assets/images/projects/covers/p01.jpg?v=fix-20261211',
+    p02: './assets/images/projects/covers/p02.jpg',
+    p03: './assets/images/projects/covers/p03.jpg?v=fix-20261211',
+    p04: './assets/images/projects/covers/p04.jpg',
+    p05: './assets/images/projects/covers/p05.jpg',
+    p06: './assets/images/projects/covers/p06.jpg',
+    p07: './assets/images/projects/covers/p07.jpg',
+    p09: './assets/images/projects/covers/p09.jpg',
+    p10: './assets/images/projects/covers/p10.jpg',
+    p11: './assets/images/projects/covers/p11.jpg',
+    p12: './assets/images/projects/covers/p12.jpg'
   },
   portfolio: {
     niancheBrand: portfolioPages.slice(0, 12),

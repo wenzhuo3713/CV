@@ -1,4 +1,4 @@
-import { media } from './media.js?v=portfolio-covers-v4-20261211';
+import { media } from './media.js?v=gallery-covers-v1-20261211';
 
 export const projects = {
   title: '项目经验',
@@ -18,7 +18,7 @@ export const projects = {
     },
     {
       id: 'proj-2',
-      title: '我本应在此：记忆与缺席的诗性首饰',
+      title: '我本应在此',
       role: '设计师',
       medium: 'OBJECT / SERIES',
       category: '艺术首饰 / 情感',
@@ -26,12 +26,12 @@ export const projects = {
       color: '#e8d9ce',
       image: media.projects.p02,
       pages: media.portfolio.memoryAndAbsence,
-      subtitle: '有些缺席不是空白，而是记忆留下的形状。',
+      subtitle: '叙事性当代首饰表达',
       description: '以未来映射与场景叙事为线索，探索自助手次计划中人与物的陪伴关系。'
     },
     {
       id: 'proj-3',
-      title: '信仰与商业：当代珠串中的世俗与神圣',
+      title: '信仰与商业',
       role: '批判设计 / 文创',
       medium: 'RESEARCH / TEXT',
       category: '批判设计 / 文创',
@@ -39,12 +39,12 @@ export const projects = {
       color: '#5a1410',
       image: media.projects.p03,
       pages: media.portfolio.faithAndCommerce,
-      subtitle: '当一串佛珠进入商业，它仍然只属于信仰吗？',
+      subtitle: '当信仰与商业如何维持平衡？',
       description: '通过历史谱系、雍和宫地图与产品线研究，观察世俗消费如何重新定义神圣物件。'
     },
     {
       id: 'proj-4',
-      title: '敬赠地球：取之天地，还于自然',
+      title: '取之于天地，会归于自然。',
       role: '可持续 / 可穿戴艺术',
       medium: 'MATERIAL / EXHIBITION',
       category: '可持续 / 可穿戴艺术',
@@ -52,12 +52,12 @@ export const projects = {
       color: '#2f5b3b',
       image: media.projects.p04,
       pages: media.portfolio.giftToEarth,
-      subtitle: '材料来自土地，佩戴也应回到土地。',
+      subtitle: '为大地母亲佩戴上有治愈功能的首饰',
       description: '以生物炭材料实验为起点，将森林、苔藓与可穿戴艺术组织成一场献给地球的展览。'
     },
     {
       id: 'proj-5',
-      title: '美丽背后是伤害：水污染主题参与式设计',
+      title: '美丽的背后是伤害',
       role: '可穿戴艺术 / 公众参与',
       medium: 'ART / PUBLIC ENGAGEMENT',
       category: '可持续 / 公共参与',
@@ -70,7 +70,7 @@ export const projects = {
     },
     {
       id: 'proj-6',
-      title: '贡米新叙事：乡土情感导向的研学设计',
+      title: '贡米新传',
       role: '毕业设计',
       medium: 'CULTURE / SERVICE DESIGN',
       category: '服务设计 / 乡村文化',
@@ -78,12 +78,12 @@ export const projects = {
       color: '#a77b43',
       image: media.projects.p06,
       pages: media.portfolio.tributeRice,
-      subtitle: '让孩子在探索与共创中读懂家乡的稻米文化。',
+      subtitle: '在地化的研学设计——让孩子们在探索与共创中读懂家乡稻米文化。',
       description: '以陕西安康元庄村贡米产业为基础，设计情景式互动研学游戏，引导学生探索稻米文化，并将学习成果转化为贡米包装设计。'
     },
     {
       id: 'proj-7',
-      title: '概念展厅与极限运动设施体验设计',
+      title: '概念展厅 & 极限运动设施体验设计',
       role: '学术小组项目',
       medium: 'SPACE / PRODUCT EXPERIENCE',
       category: '空间 / 产品体验',
@@ -96,7 +96,7 @@ export const projects = {
     },
     {
       id: 'proj-9',
-      title: '佩戴记忆：叙事性首饰系列',
+      title: '佩戴记忆',
       role: '个人项目',
       medium: 'JEWELRY / MEMORY',
       category: '艺术首饰 / 叙事',
@@ -122,7 +122,7 @@ export const projects = {
     },
     {
       id: 'proj-11',
-      title: '可持续产品设计：模块纸板椅与环保自测卡',
+      title: '模块纸板椅 & 环保自测卡',
       role: '个人项目',
       medium: 'SUSTAINABLE PRODUCT DESIGN',
       category: '产品 / 可持续设计',
@@ -135,14 +135,14 @@ export const projects = {
     },
     {
       id: 'proj-12',
-      title: '“印象”抓板：猫抓画互动家具',
+      title: '“印象”抓板',
       role: '个人项目',
       medium: 'PET PRODUCT / MODULAR SCRATCHER',
       category: '宠物用品 / 家居产品',
       period: '个人项目',
       color: '#91b77e',
       image: media.projects.p12,
-      subtitle: '让猫咪的日常抓挠，成为一幅不断生长的家居画作。',
+      subtitle: '人与宠物之间是相互依赖又独立的关系，让猫咪的日常抓挠，成为一幅不断生长的家居画作。',
       description: '“印象”抓板将猫咪的抓挠行为转化为可持续更新的猫抓画。木框结构搭配可替换、可组合的彩色麻绳卷轴，既为猫咪提供玩耍空间，也让留下的痕迹成为家居装饰。'
     }
   ]

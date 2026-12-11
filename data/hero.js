@@ -13,7 +13,7 @@ export const hero = {
   chainHint: 'MOVE TO DISTURB · HOVER TO READ',
   annotations: [
     { label: 'NOW', value: '硕士在读 / 独立品牌实践', x: .06, y: .08 },
-    { label: 'BASE', value: 'SHANGHAI · CN', x: .74, y: .52 },
+    { label: 'BASE', value: 'HONG KONG · CN', x: .74, y: .52 },
     { label: 'FOCUS', value: '人 · 物 · 关系', x: .18, y: .79 }
   ],
   facets: [

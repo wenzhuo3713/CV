@@ -57,6 +57,12 @@ export function renderNavigation(items, container, footerText = '', categories =
 }
 
 export function handleNavClick(event) {
+  const backToMenu = event.target.closest('[data-back-to-menu]');
+  if (backToMenu) {
+    openNavigationMenu();
+    return;
+  }
+
   const toggle = event.target.closest('[data-menu-toggle]');
   if (toggle) {
     const nav = toggle.closest('[data-navigation]');

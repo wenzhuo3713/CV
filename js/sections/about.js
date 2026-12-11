@@ -1,9 +1,20 @@
 import { panel } from '../core.js';
 
 export function renderAbout({ about }) {
-  const hobbies = about.hobbies.map((hobby, index) => `
-    <li><span>${String(index + 1).padStart(2, '0')}</span><strong>${hobby}</strong></li>`
-  ).join('');
+  const hobbies = about.hobbies.map((hobby, index) => {
+    const photos = (hobby.photos || []).map((src, photoIndex) => `
+      <figure class="about-hobby-photo">
+        <img src="${src}?v=hobby-photos-v1" alt="${hobby.title} ${photoIndex + 1}" loading="lazy">
+      </figure>`).join('');
+    return `
+    <li>
+      <div class="about-hobby-head">
+        <span>${String(index + 1).padStart(2, '0')}</span>
+        <strong>${hobby.title}</strong>
+      </div>
+      ${photos ? `<div class="about-hobby-photos">${photos}</div>` : ''}
+    </li>`;
+  }).join('');
 
   return panel('about', `
     <div class="about-grid">

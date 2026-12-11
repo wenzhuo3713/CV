@@ -1,19 +1,19 @@
-import { data } from '../data/index.js?v=portfolio-covers-v4-20261211';
+import { data } from '../data/index.js?v=fresh-v28-20261212';
 import { attachImageFallbacks } from './core.js';
-import { renderNavigation, handleNavClick, handleNavKeydown } from './controllers/navigation.js?v=portfolio-20261211';
+import { renderNavigation, handleNavClick, handleNavKeydown } from './controllers/navigation.js?v=portfolio-menu-v2-20261211';
 import { handleFilterClick } from './controllers/filters.js';
-import { initModal, handleDetailClick, handleModalClick, handleKeydown } from './controllers/modal.js?v=portfolio-20261211';
+import { initModal, handleDetailClick, handleModalClick, handleKeydown } from './controllers/modal.js?v=portfolio-project-color-v2-20261211';
 import { initMotion, initScrollProgress } from './controllers/motion.js';
 import { initHeroEntry } from './controllers/heroEntry.js?v=home-reveal-20261211';
 import { initThreadField } from './controllers/threadField.js';
 import { renderHero } from './sections/hero.js?v=home-reveal-20261211';
-import { renderResume } from './sections/resume.js';
-import { renderEducation } from './sections/education.js';
-import { renderAwards } from './sections/awards.js';
+import { renderResume } from './sections/resume.js?v=resume-projects-branch-v2-20261211';
+import { renderEducation } from './sections/education.js?v=awards-page-v1-20261211';
+import { renderAwards } from './sections/awards.js?v=slogan-clean-v2-20261212';
 import { renderSkills } from './sections/skills.js';
 import { renderProjects } from './sections/projects.js?v=portfolio-covers-v3-20261211';
-import { renderAbout } from './sections/about.js';
-import { renderContact } from './sections/contact.js';
+import { renderAbout } from './sections/about.js?v=hobby-photos-v1-20261211';
+import { renderContact } from './sections/contact.js?v=contact-clean-v2-20261211';
 
 const setText = (key, value) => {
   document.querySelectorAll(`[data-profile="${key}"]`).forEach((node) => { node.textContent = value; });

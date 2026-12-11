@@ -1,11 +1,31 @@
 export const about = {
   eyebrow: 'INTERESTS / OUTSIDE WORK',
   title: '爱好',
-  hobbies: ['登雪山', '潜水', '小提琴']
+  hobbies: [
+    {
+      title: 'Mountaineering',
+      photos: [
+        './assets/images/hobbies/mountaineering-1.jpg',
+        './assets/images/hobbies/mountaineering-2.jpg',
+        './assets/images/hobbies/mountaineering-3.jpg',
+        './assets/images/hobbies/mountaineering-4.jpg'
+      ]
+    },
+    {
+      title: 'Diving',
+      photos: [
+        './assets/images/hobbies/diving-1.jpg',
+        './assets/images/hobbies/diving-2.jpg',
+        './assets/images/hobbies/diving-3.jpg',
+        './assets/images/hobbies/diving-4.jpg'
+      ]
+    },
+    { title: 'Violin', photos: [] }
+  ]
 };
 
 export const contact = {
   eyebrow: 'KEEP IN TOUCH',
-  title: '聊聊关于首饰、<br>非遗与品牌的事。',
-  note: '欢迎求职、合作，也欢迎交换关于材料、地方与日常生活的想法。'
+  title: '聊聊。',
+  note: ''
 };

@@ -50,6 +50,7 @@ function openDetail(id) {
           </figure>`).join('')}</div>
       </details>`
     : '';
+  modalContent.style.setProperty('--project', project.color);
   modalContent.innerHTML = `
     <div class="modal-visual">
       ${mediaImage({

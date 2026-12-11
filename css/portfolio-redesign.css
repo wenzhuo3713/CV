@@ -473,6 +473,8 @@ body.menu-open { overflow: hidden; }
 
 .viewport .hero-gate::before { display: none; }
 .viewport .hero-gate-wordmark {
+  z-index: 3;
+  pointer-events: none;
   top: 26vh;
   right: clamp(20px, 5vw, 76px);
   color: var(--folio-silver);
@@ -586,7 +588,7 @@ body.menu-open { overflow: hidden; }
   grid-column: 1;
   grid-row: 1;
   width: 92%;
-  aspect-ratio: 2.5;
+  aspect-ratio: 3 / 2;
   margin-left: 8%;
 }
 
@@ -628,7 +630,7 @@ body.menu-open { overflow: hidden; }
 
 .viewport .project-page-category {
   margin: 0 0 18px;
-  color: var(--folio-accent);
+  color: var(--project);
   font: 600 10px/1.5 var(--folio-sans);
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -638,8 +640,9 @@ body.menu-open { overflow: hidden; }
 .viewport .project-page-copy h3 {
   margin: 0;
   color: var(--folio-ink);
-  font: 400 clamp(38px, 5.3vw, 76px)/.98 var(--folio-serif);
-  letter-spacing: -.055em;
+  font: 400 clamp(34px, 4.4vw, 62px)/1.22 var(--folio-serif);
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
 }
 
 .viewport .project-page-subtitle {
@@ -669,7 +672,7 @@ body.menu-open { overflow: hidden; }
   letter-spacing: .12em;
 }
 
-.viewport .project-page-action i { color: var(--folio-accent); font-size: 15px; font-style: normal; }
+.viewport .project-page-action i { color: var(--project); font-size: 15px; font-style: normal; }
 .viewport .project-page-turn {
   position: absolute;
   right: 0;
@@ -683,7 +686,7 @@ body.menu-open { overflow: hidden; }
   letter-spacing: .14em;
 }
 
-.viewport .project-page-turn span { color: var(--folio-accent); font-size: 14px; }
+.viewport .project-page-turn span { color: var(--project); font-size: 14px; }
 .viewport .project-page:nth-child(even) { grid-template-columns: minmax(300px, .8fr) minmax(0, 1.1fr); }
 .viewport .project-page:nth-child(even) .project-page-media {
   grid-column: 2;
@@ -698,7 +701,7 @@ body.menu-open { overflow: hidden; }
 .viewport .profile-orb {
   width: min(100%, 300px);
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: 2 / 3;
   margin-bottom: 22px;
   background: var(--folio-paper);
   color: var(--folio-silver);
@@ -723,6 +726,7 @@ body.menu-open { overflow: hidden; }
 .viewport .job::before { border-color: var(--folio-bg); background: var(--folio-accent); }
 .viewport .results { border-top-color: var(--folio-line); }
 .viewport .seal { border-color: var(--folio-accent); background: transparent; color: var(--folio-accent); }
+.viewport .awards-block { max-width: 900px; }
 .viewport .skills-grid { gap: 0; background: transparent; border-top: 1px solid var(--folio-line); }
 .viewport .skill-card { min-height: 172px; border-bottom: 1px solid var(--folio-line); background: transparent; }
 .viewport .skill-no { background: transparent; color: var(--folio-accent); }
@@ -753,26 +757,75 @@ body.menu-open { overflow: hidden; }
   list-style: none;
 }
 .viewport .about-hobby-list li {
+  padding: 18px 0 24px;
+  border-bottom: 1px solid var(--folio-line);
+}
+.viewport .about-hobby-head {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
   align-items: baseline;
   gap: 12px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--folio-line);
 }
-.viewport .about-hobby-list li span {
+.viewport .about-hobby-head span {
   color: var(--folio-accent);
   font: 500 10px/1 var(--folio-sans);
   letter-spacing: .12em;
 }
-.viewport .about-hobby-list li strong {
+.viewport .about-hobby-head strong {
   color: var(--folio-ink);
   font: 400 clamp(24px, 3vw, 40px)/1.15 var(--folio-serif);
 }
+.viewport .about-hobby-photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0 0 48px;
+}
+.viewport .about-hobby-photo {
+  margin: 0;
+  overflow: hidden;
+  background: var(--folio-paper);
+}
+.viewport .about-hobby-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.viewport .about-hobby-photo:hover img { transform: scale(1.05); }
 .viewport .contact-grid { grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 8vw, 120px); }
 .viewport .contact-list a { border-bottom-color: var(--folio-line); color: var(--folio-ink); }
 .viewport .contact-list a:hover strong { color: var(--folio-accent); }
+.viewport .resume-entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.viewport .resume-entry-head .text-link { border: 0; background: transparent; cursor: pointer; padding: 0; font: 500 12px/1 var(--folio-sans); white-space: nowrap; }
+.viewport .resume-entry-head .text-link:hover { color: var(--folio-ink); }
 .viewport .text-link { color: var(--folio-accent); }
+
+/* 右下角返回目录：滑到任一面板底部都能回到菜单 */
+.viewport .back-to-menu {
+  position: absolute;
+  z-index: 9990;
+  right: clamp(16px, 4vw, 58px);
+  bottom: calc(42px + clamp(14px, 2vh, 22px));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--folio-line);
+  border-radius: 0;
+  background: var(--folio-bg);
+  color: var(--folio-ink);
+  cursor: pointer;
+  font: 600 10px/1 var(--folio-sans);
+  letter-spacing: .1em;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.viewport .back-to-menu span:last-child { color: var(--folio-accent); font-size: 14px; }
+.viewport .back-to-menu:hover { border-color: var(--folio-accent); background: var(--folio-accent); color: #fff; }
+.viewport .back-to-menu:hover span:last-child { color: #fff; }
+body[data-home-revealed="false"] .viewport .back-to-menu { display: none; }
+body.menu-open .viewport .back-to-menu { display: none; }
 
 .viewport .footer {
   display: flex;
@@ -802,6 +855,15 @@ body.menu-open { overflow: hidden; }
 }
 
 .viewport .modal[aria-hidden="false"] .modal-panel { transform: none; }
+/* 弹窗主图：按 3:2 完整显示，不再被 cover 裁掉 */
+.viewport .modal-visual {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin: calc(-1 * clamp(22px, 4vw, 52px)) calc(-1 * clamp(22px, 4vw, 52px)) 26px;
+  background: #000;
+  overflow: hidden;
+}
+.viewport .modal-photo { object-fit: contain !important; }
 .viewport .modal-close {
   position: sticky;
   top: 12px;
@@ -820,11 +882,29 @@ body.menu-open { overflow: hidden; }
   color: var(--folio-accent);
   font: 400 22px/1.45 var(--folio-serif);
 }
-.viewport .modal-content .modal-subtitle { color: var(--folio-accent); }
+.viewport .modal-content .modal-subtitle { color: var(--project); }
 .viewport .modal-medium { background: var(--folio-accent); color: #fff; }
 .viewport .modal-meta { border-color: var(--folio-line); color: var(--folio-muted); }
 .viewport .portfolio-pages { border-color: var(--folio-line); scroll-snap-align: start; }
-.viewport .portfolio-pages summary { color: var(--folio-ink); }
+.viewport .portfolio-pages summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  color: #fff;
+  background: var(--folio-accent);
+  cursor: pointer;
+  list-style: none;
+  font: 500 12px/1.2 var(--folio-sans);
+  letter-spacing: .08em;
+  transition: background 220ms ease, color 220ms ease;
+}
+.viewport .portfolio-pages summary::-webkit-details-marker { display: none; }
+.viewport .portfolio-pages summary::after { content: '↗'; font-size: 16px; transition: transform 260ms ease; }
+.viewport .portfolio-pages summary:hover { filter: brightness(1.14); }
+.viewport .portfolio-pages summary:hover::after { transform: translate(2px, -2px); }
+.viewport .portfolio-pages[open] summary { background: var(--folio-accent); }
+.viewport .portfolio-pages[open] summary::after { content: '↓'; transform: none; }
 .viewport .portfolio-page-list { gap: 0; }
 .viewport .portfolio-page-list figure {
   display: grid;
@@ -897,6 +977,7 @@ body.menu-open { overflow: hidden; }
   .viewport .hero-panel { padding: 0; }
   .viewport .hero-composition { min-height: 100%; padding: 40px 22px; }
   .viewport .hero-intro-row,
+  .viewport .about-hobby-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: 0; gap: 6px; }
   .viewport .about-grid,
   .viewport .contact-grid,
   .viewport .resume-layout { grid-template-columns: 1fr; gap: 28px; }
@@ -935,19 +1016,19 @@ body.menu-open { overflow: hidden; }
     padding: 58px 0 52px;
   }
   .viewport .project-page-counter { top: 16px; }
-  .viewport .project-page-counter > span { font-size: clamp(58px, 16vw, 78px); }
+  .viewport .project-page-counter > span { font-size: clamp(58px, 16vw, 78px); line-height: .95; }
   .viewport .project-page-media {
     grid-column: 1;
     grid-row: auto;
     width: 100%;
-    aspect-ratio: 2.5;
+    aspect-ratio: 3 / 2;
     margin: 0;
   }
   .viewport .project-page-copy {
     grid-column: 1;
     grid-row: auto;
     max-width: none;
-    padding: 0 3vw 0 0;
+    padding: 34px 3vw 0 0;
   }
   .viewport .project-page-category { margin-bottom: 10px; font-size: 9px; }
   .viewport .project-page-copy h3 { font-size: clamp(34px, 9vw, 48px); }

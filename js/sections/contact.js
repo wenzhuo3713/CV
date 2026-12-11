@@ -10,7 +10,7 @@ export function renderContact({ profile, contact }) {
       <div>
         <p class="eyebrow">${contact.eyebrow}</p>
         <h2>${contact.title}</h2>
-        <p class="muted">${contact.note}</p>
+        ${contact.note ? `<p class="muted">${contact.note}</p>` : ''}
       </div>
       <div class="contact-list">${list}</div>
     </div>`, 'contact-panel');
